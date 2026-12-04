@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TCX | The Coaching Exchange (staging mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0D;--surf:#18181C;--silver:#C3C5CA;--fg:#F5F5F7;--line:#35353A;--ok:#9ad8ae;--warn:#e6c27a;--ac:#2F6BFF;--ac2:#7FA6FF;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B0D;--surf:#18181C;--silver:#C3C5CA;--fg:#F5F5F7;--line:#35353A}}
+:root[data-theme="dark"]{--bg:#0B0B0D;--surf:#18181C;--silver:#C3C5CA;--fg:#F5F5F7;--line:#35353A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+.banner{background:var(--surf);border-bottom:1px solid var(--line);color:var(--silver);font-size:13px;padding:8px 16px;text-align:center}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:2px solid var(--ac);display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 20px}
+.mark{font-weight:800;letter-spacing:.14em;font-size:22px;text-decoration:none;color:var(--ac2)}
+.mark small{font-weight:400;letter-spacing:.02em;font-size:13px;color:var(--fg);margin-left:8px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav a{text-decoration:none;color:var(--silver);padding:6px 0;border-bottom:2px solid transparent}
+nav a[aria-current=page]{color:var(--fg);border-color:var(--ac2)}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:clamp(40px,9vw,88px);line-height:1;letter-spacing:-.03em;font-weight:800;margin:24px 0 16px}
+h2{font-size:28px;letter-spacing:-.01em;margin:0 0 12px}
+h3{margin:0 0 4px;font-size:18px}
+p.lead{max-width:56ch;color:var(--silver);font-size:18px}
+.muted{color:var(--silver)}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:11px 18px;font:600 15px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ac2);border:1px solid var(--ac2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card .price{color:var(--ac2);font-weight:800;font-size:20px;margin-top:auto;padding-top:8px}
+.tag{font-size:13px;color:var(--silver)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--silver)}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.warn{color:var(--warn);border-color:var(--warn)}
+input,select,textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit}
+label{display:block;margin:14px 0 4px;font-weight:600}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:16px 0}
+@media(max-width:640px){.filters{grid-template-columns:1fr}}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.stat{flex:1 1 120px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:14px}.stat b{font-size:28px;display:block;color:var(--ac2)}
+.fade{animation:f .6s ease both}@keyframes f{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--silver);color:#0B0B0D;padding:10px 16px;border-radius:6px;font-weight:600;display:none;z-index:20;max-width:90vw}
+footer{border-top:1px solid var(--line);padding:24px 20px;color:var(--silver);font-size:14px;text-align:center}
+.err{color:var(--warn);font-size:14px;margin-top:6px}
+</style></head><body>
+<div class="banner"><strong>Interactive preview only.</strong> Fictional demo data; accounts, uploads, downloads and payments are simulated. Changes reset on refresh. Do not upload sensitive files.</div>
+<header><a class="mark" href="#home">TCX<small>The Coaching Exchange</small></a>
+<nav id="nav" aria-label="Main"></nav></header>
+<main id="app" tabindex="-1"></main>
+<div id="toast" role="status"></div>
+<footer>Planned refund approach: request a full refund within 14 days of purchase for admin review. Payments and refunds are not available in this preview. Help and contact, privacy, buyer license, seller terms and final policy text are still needed.</footer>
+<script>
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var cats=["Strength","Speed & Agility","Conditioning","Recovery & Return to Performance","Education","Templates & Tracking","Training Programs","Testing & Analytics","Operations","Sport-Specific","Training Challenges"];
+var coaches=[
+{h:"jreyes",n:"Jordan Reyes",biz:"Reyes Performance (demo)",ig:"@jreyes_demo",bio:"High school strength coach. Shares templates built for in-season and off-season blocks."},
+{h:"mokafor",n:"Maya Okafor",biz:"Okafor Speed Lab (demo)",ig:"@mokafor_demo",bio:"Sprint and agility coach working with club and school teams."}];
+var res=[
+{id:"r1",t:"Off-Season Strength Template (Demo)",c:"jreyes",cat:"Templates & Tracking",fmt:"XLSX",st:"live",free:true,d:"Editable four-day template with percentage formulas.",inc:"1 XLSX master sheet, 1 PDF print guide",who:"Strength coaches, school staff"},
+{id:"r2",t:"8-Week Speed Block (Demo)",c:"jreyes",cat:"Speed & Agility",fmt:"PDF, XLSX",st:"held",free:false,price:2400,d:"Week-by-week speed and run plan, one week per page.",inc:"PDF plan, editable XLSX",who:"Track and field-sport coaches"},
+{id:"r3",t:"Warm-Up Circuit Library (Demo)",c:"mokafor",cat:"Training Programs",fmt:"PDF",st:"live",free:true,d:"Twelve printable warm-up circuits grouped by session type.",inc:"1 PDF, 12 circuits",who:"Team and facility coaches"},
+{id:"r4",t:"Return-to-Sprint Checklist (Demo)",c:"mokafor",cat:"Recovery & Return to Performance",fmt:"DOCX",st:"pending",free:true,d:"Checklist for coaches. Educational only, not medical clearance.",inc:"1 DOCX",who:"Coaches",scan:"clean"}];
+var S={role:"visitor",lib:{},audit:[],q:"",cat:"",avail:"",sort:"new",next:5};
+var $=function(i){return document.getElementById(i)};
+var money=function(c){return "$"+(c/100).toFixed(0)};
+var coach=function(h){return coaches.filter(function(x){return x.h===h})[0]};
+var toast=function(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.k);toast.k=setTimeout(function(){t.style.display="none"},2600)};
+var action=function(r){return r.st==="live"&&r.free?'<button class="btn" data-claim="'+r.id+'">'+(S.lib[r.id]?"In your library":"Get Free")+'</button>':r.st==="held"?'<button class="btn" disabled>Coming Soon</button>':'<button class="btn" disabled>In review</button>'};
+var card=function(r){var c=coach(r.c);return '<article class="card"><span class="tag">'+esc(r.cat)+' · '+esc(r.fmt)+'</span><h3><a href="#resource-'+r.id+'">'+esc(r.t)+'</a></h3><span class="muted">by <a href="#coach-'+c.h+'">'+esc(c.n)+'</a></span><p class="muted" style="margin:4px 0">'+esc(r.d)+'</p><div class="price">'+(r.free&&r.st==="live"?"Free":r.st==="held"?"Coming Soon":"Pending")+'</div></article>'};
+var live=function(){return res.filter(function(r){return r.st==="live"||r.st==="held"})};
+var V={
+home:function(){return '<div class="fade"><h1>Create. Share. Earn.</h1><p class="lead">Training programs, templates and tools built by strength and performance professionals. Find what works for your program, or share what works for you.</p><div class="row"><a class="btn" href="#shop">Browse Resources</a><a class="btn ghost" href="#sell">Become a Creator</a></div><h2 style="margin-top:48px">Featured resources</h2><div class="grid">'+live().map(card).join("")+'</div><h2 style="margin-top:40px">Categories</h2><div class="row">'+cats.slice(0,6).map(function(c){return '<a class="pill" href="#shop" data-setcat="'+esc(c)+'">'+esc(c)+'</a>'}).join("")+'</div></div>'},
+shop:function(){var q=S.q.toLowerCase();var l=live().filter(function(r){var c=coach(r.c);var m=!q||(r.t+" "+c.n+" "+c.h+" "+r.d).toLowerCase().indexOf(q)>-1;return m&&(!S.cat||r.cat===S.cat)&&(!S.avail||(S.avail==="free"?r.free&&r.st==="live":r.st==="held"))});
+if(S.sort==="price")l.sort(function(a,b){return (a.price||0)-(b.price||0)});
+return '<h2>Shop</h2><div class="filters"><div><label class="tag" for="q" style="margin:0">Search</label><input id="q" type="search" value="'+esc(S.q)+'" placeholder="Title, coach, handle"></div><div><label class="tag" for="cat" style="margin:0">Topic</label><select id="cat"><option value="">All topics</option>'+cats.map(function(c){return '<option'+(S.cat===c?" selected":"")+'>'+esc(c)+'</option>'}).join("")+'</select></div><div><label class="tag" for="av" style="margin:0">Availability</label><select id="av"><option value="">Any</option><option value="free"'+(S.avail==="free"?" selected":"")+'>Free now</option><option value="held"'+(S.avail==="held"?" selected":"")+'>Coming Soon</option></select></div></div><div class="grid" id="results">'+(l.length?l.map(card).join(""):'<p class="muted">No resources match. Clear a filter or try another keyword.</p>')+'</div>'},
+resource:function(id){var r=res.filter(function(x){return x.id===id})[0];if(!r||r.st==="pending")return V.nf();var c=coach(r.c);return '<p><a href="#shop">Back to shop</a></p><h2>'+esc(r.t)+'</h2><p class="muted">by <a href="#coach-'+c.h+'">'+esc(c.n)+'</a> · '+esc(r.cat)+'</p><p class="lead">'+esc(r.d)+'</p><div class="card" style="max-width:560px"><div><b>Included:</b> '+esc(r.inc)+'</div><div><b>Formats:</b> '+esc(r.fmt)+'</div><div><b>For:</b> '+esc(r.who)+'</div><div><b>License:</b> Personal or single-program use (demo text).</div><div class="price">'+(r.free?"Free":"Coming Soon · intended "+money(r.price))+'</div><div class="row" style="margin-top:8px"><button class="btn ghost" data-prev="1">Preview</button>'+action(r)+(S.lib[r.id]?'<button class="btn" data-dl="'+r.id+'">Download</button>':'')+'</div></div><p class="muted">Educational material only. Not medical clearance or individualized care.</p>'},
+coaches:function(){return '<h2>Coaches</h2><div class="grid">'+coaches.map(function(c){return '<article class="card"><h3><a href="#coach-'+c.h+'">'+esc(c.n)+'</a></h3><span class="tag">@'+c.h+' · '+esc(c.biz)+'</span><p class="muted">'+esc(c.bio)+'</p></article>'}).join("")+'</div>'},
+coach:function(h){var c=coach(h);if(!c)return V.nf();var l=live().filter(function(r){return r.c===h});return '<div class="fade"><h2>'+esc(c.n)+'</h2><p class="muted">'+esc(c.biz)+' · '+esc(c.ig)+' · demo site link</p><p class="lead">'+esc(c.bio)+'</p><h3 style="margin-top:24px">Resources ('+l.length+')</h3><div class="grid">'+l.map(card).join("")+'</div></div>'},
+sell:function(){return '<h2>Sell</h2><p class="lead">Make your work available to other coaches. Upload a resource, set your price and build a storefront under your own name.</p><div class="grid"><div class="card"><h3>Free launch</h3><p class="muted">Share free resources now, or hold a resource for the paid launch with an intended price.</p></div><div class="card"><h3>Review</h3><p class="muted">Every upload is scanned and reviewed before it goes public.</p></div><div class="card"><h3>Payouts</h3><p class="muted">Coaches keep 85% of each sale and TCX keeps 15%. Payouts go through Stripe and start when payments go live.</p></div></div><p><a class="btn" href="#sign-in">Become a Creator</a></p>'},
+signin:function(){return '<h2>Sign in</h2><p class="muted">Demo only. Pick a role to explore. A real build uses email verification.</p><div class="row"><button class="btn" data-role="buyer">Sign in as buyer</button><button class="btn" data-role="creator">Sign in as creator</button><button class="btn ghost" data-role="admin">Sign in as moderator</button></div>'+(S.msg?'<p class="err">'+esc(S.msg)+'</p>':'')},
+studio:function(){if(S.role!=="creator")return V.gate();var mine=res.filter(function(r){return r.c==="jreyes"||r.mine});var n=function(s){return mine.filter(function(r){return r.st===s||(s==="draft"&&r.st==="draft")}).length};return '<h2>Creator Studio</h2><div class="stats"><div class="stat"><b>'+n("draft")+'</b>Draft</div><div class="stat"><b>'+n("pending")+'</b>Pending</div><div class="stat"><b>'+(n("live")+n("held"))+'</b>Live or held</div></div><div class="row"><a class="btn" href="#quick-upload">Quick Upload</a><a class="btn ghost" href="#coach-jreyes">View my storefront</a></div><h3 style="margin-top:28px">Your listings</h3><div class="tbl"><table><tr><th>Title</th><th>Status</th><th>Availability</th></tr>'+mine.map(function(r){return '<tr><td>'+esc(r.t)+'</td><td><span class="pill '+(r.st==="live"?"ok":"warn")+'">'+(r.st==="held"?"held for paid launch":r.st==="pending"?"pending review":r.st)+'</span></td><td>'+(r.free?"Free now":money(r.price)+" intended")+'</td></tr>'}).join("")+'</table></div><p class="muted">Payouts: connect with Stripe when you publish your first paid listing. Free listings need no payout setup.</p>'},
+quick:function(){if(S.role!=="creator")return V.gate();return '<h2>Quick Upload</h2><div style="max-width:560px"><label for="u-t">Title</label><input id="u-t"><label for="u-c">Category</label><select id="u-c">'+cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join("")+'</select><label for="u-d">Short description</label><textarea id="u-d" rows="3"></textarea><label for="u-f">Full file (PDF, DOCX or XLSX)</label><input id="u-f" type="file" accept=".pdf,.docx,.xlsx"><label for="u-s">Public sample (optional)</label><input id="u-s" type="file" accept=".pdf"><label for="u-a">Availability</label><select id="u-a"><option value="free">Free</option><option value="held">Paid (opens when payments go live)</option></select><div id="u-pw" style="display:none"><label for="u-p">Price (USD)</label><input id="u-p" type="number" min="1" value="19"></div><label style="font-weight:400"><input id="u-r" type="checkbox" style="width:auto"> I own or have the rights to share this work.</label><p id="u-e" class="err" role="alert"></p><button class="btn" data-submit="1">Submit for review</button></div>'},
+library:function(){if(S.role==="visitor"||S.role==="admin")return V.gate();var l=res.filter(function(r){return S.lib[r.id]});return '<h2>My Library</h2>'+(l.length?'<div class="tbl"><table><tr><th>Title</th><th>Claimed</th><th>License</th><th></th></tr>'+l.map(function(r){return '<tr><td>'+esc(r.t)+'</td><td>'+S.lib[r.id]+'</td><td>Personal use</td><td><button class="btn" data-dl="'+r.id+'">Download</button></td></tr>'}).join("")+'</table></div>':'<p class="muted">Nothing here yet. Claim a free resource from the shop.</p><a class="btn" href="#shop">Browse Resources</a>')},
+admin:function(){if(S.role!=="admin")return V.gate();var p=res.filter(function(r){return r.st==="pending"});return '<h2>Review queue</h2>'+(p.length?'<div class="tbl"><table><tr><th>Title</th><th>Creator</th><th>Scan</th><th>Rights</th><th>Action</th></tr>'+p.map(function(r){return '<tr><td>'+esc(r.t)+'</td><td>'+esc(coach(r.c).n)+'</td><td>'+(r.scan==="clean"?"clean":"not scanned (demo)")+'</td><td>attested</td><td class="row"><button class="btn" data-mod="approve:'+r.id+'">Approve</button><button class="btn ghost" data-mod="changes:'+r.id+'">Request changes</button><button class="btn ghost" data-mod="reject:'+r.id+'">Reject</button></td></tr>'}).join("")+'</table></div>':'<p class="muted">Queue is empty.</p>')+'<h3 style="margin-top:28px">Audit trail</h3>'+(S.audit.length?'<ul>'+S.audit.map(function(a){return '<li>'+esc(a)+'</li>'}).join("")+'</ul>':'<p class="muted">No actions yet.</p>')},
+gate:function(){return '<h2>Sign in required</h2><p class="muted">This page needs a different demo role. Server-enforced roles come in the real build.</p><a class="btn" href="#sign-in">Sign in</a>'},
+nf:function(){return '<h2>Not found</h2><p><a href="#shop">Back to shop</a></p>'}};
+function navHtml(){var h=location.hash.slice(1)||"home",items=[["shop","Shop"],["coaches","Coaches"],["sell","Sell"]];
+if(S.role==="visitor")items.push(["sign-in","Sign In"]);if(S.role==="buyer"||S.role==="creator")items.push(["library","My Library"]);if(S.role==="creator")items.push(["studio","Creator Studio"]);if(S.role==="admin")items.push(["admin","Admin"]);if(S.role!=="visitor")items.push(["out","Sign out"]);
+return items.map(function(i){return '<a href="#'+i[0]+'"'+(h===i[0]?' aria-current="page"':"")+'>'+i[1]+'</a>'}).join("")}
+function route(){var h=location.hash.slice(1)||"home",v;
+if(h==="out"){S.role="visitor";location.hash="home";return}
+if(h.indexOf("resource-")===0)v=V.resource(h.slice(9));else if(h.indexOf("coach-")===0)v=V.coach(h.slice(6));
+else if(h==="sign-in")v=V.signin();else if(h==="quick-upload")v=V.quick();else v=(V[h]||V.nf)();
+$("app").innerHTML=v;$("nav").innerHTML=navHtml();S.msg="";}
+window.addEventListener("hashchange",function(){route();window.scrollTo(0,0)});
+document.addEventListener("click",function(e){var t=e.target.closest("[data-claim],[data-dl],[data-role],[data-prev],[data-mod],[data-submit],[data-setcat]");if(!t)return;
+var d=t.dataset;
+if(d.setcat!==undefined){S.cat=d.setcat;return}
+if(d.role){S.role=d.role;location.hash=d.role==="creator"?"studio":d.role==="admin"?"admin":"library";route();return}
+if(d.prev){toast("Demo: a separate public sample would open here.");return}
+if(d.dl){toast("Demo: a real build serves an expiring, authorized link.");return}
+if(d.claim){if(S.role!=="buyer"&&S.role!=="creator"){S.msg="Sign in to claim free resources.";location.hash="sign-in";route();return}
+if(!S.lib[d.claim]){S.lib[d.claim]=new Date().toLocaleDateString();toast("Added to My Library.")}else toast("Already in your library.");route();return}
+if(d.mod){var p=d.mod.split(":"),r=res.filter(function(x){return x.id===p[1]})[0];
+if(p[0]==="approve")r.st="live";else if(p[0]==="reject")r.st="rejected";else r.st="draft";
+S.audit.unshift(new Date().toLocaleTimeString()+": "+p[0]+" – "+r.t);toast("Recorded.");route();return}
+if(d.submit){var t1=$("u-t").value.trim(),f=$("u-f").files[0],ok=$("u-r").checked,er=[];
+if(!t1)er.push("Add a title.");if(!f)er.push("Choose a full file.");else if(!/\.(pdf|docx|xlsx)$/i.test(f.name))er.push("Use a PDF, DOCX or XLSX file.");if(!ok)er.push("Confirm you have the rights to share this work.");
+if(er.length){$("u-e").textContent=er.join(" ");return}
+var held=$("u-a").value==="held";res.push({id:"r"+(S.next++),t:t1,c:"jreyes",mine:1,cat:$("u-c").value,fmt:f.name.split(".").pop().toUpperCase(),st:"pending",free:!held,price:held?Math.round(($("u-p").value||0)*100):0,d:$("u-d").value||"No description yet.",inc:"Uploaded file",who:"Coaches",scan:"pending"});
+toast("Submitted for review.");location.hash="studio"}});
+document.addEventListener("input",function(e){if(e.target.id==="q"){S.q=e.target.value;var r=document.getElementById("results");var keep=e.target.selectionStart;route();var q=$("q");q.focus();q.setSelectionRange(keep,keep)}});
+document.addEventListener("change",function(e){var i=e.target.id;if(i==="cat"){S.cat=e.target.value;route()}if(i==="av"){S.avail=e.target.value;route()}if(i==="so"){S.sort=e.target.value;route()}
+if(i==="u-a")$("u-pw").style.display=e.target.value==="held"?"block":"none"});
+route();
+</script></body></html>
